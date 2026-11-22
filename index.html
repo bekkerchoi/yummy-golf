@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yummy Golf — Taste the Shot.</title>
+<meta name="description" content="오늘 샷, 맛있었다. 음식처럼 즐기는 골프 브랜드 Yummy Golf가 곧 문을 열어요. 첫 메뉴, 그늘집, Yummy Club 이야기를 먼저 맛보세요.">
+<meta name="theme-color" content="#F6EEDC">
+
+<!-- 소셜 공유 미리보기. 도메인 확정 후 og:image / og:url을 절대 주소로 바꿔야 SNS에서 이미지가 보입니다. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yummy Golf">
+<meta property="og:title" content="Yummy Golf — Taste the Shot.">
+<meta property="og:description" content="오늘 샷, 맛있었다. Yummy Golf, Coming Soon.">
+<meta property="og:image" content="og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Yummy Golf 심볼과 Taste the Shot.">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Yummy Golf — Taste the Shot.">
+<meta name="twitter:image" content="og-image.png">
+
+<link rel="icon" type="image/png" href="symbol.png">
+<link rel="apple-touch-icon" href="symbol.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="preload" as="image" href="logo-web-notagline.webp" type="image/webp">
+
+<style>
+:root{
+  --red:#D7352B;
+  --mustard:#F2B705;
+  --green:#3E7B3A;
+  --cream:#F6EEDC;
+  --ink:#1F1B16;
+  --paper:#FFFBF2;
+  --line:rgba(31,27,22,.18);
+  --font-head:"Bagel Fat One", "Pretendard", system-ui, sans-serif;
+  --font-body:"Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-mono:"JetBrains Mono", "D2Coding", ui-monospace, "Consolas", monospace;
+  --header-h:60px;
+  --radius:18px;
+  --gingham:
+    repeating-linear-gradient(90deg, rgba(215,53,43,.55) 0 12px, transparent 12px 24px),
+    repeating-linear-gradient(0deg, rgba(215,53,43,.55) 0 12px, transparent 12px 24px),
+    var(--cream);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 8px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.65;overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word}
+img{max-width:100%;height:auto;display:block}
+picture{display:contents}
+a{color:inherit}
+h1,h2,h3{margin:0;font-weight:400;line-height:1.25}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:var(--cream);padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700}
+.skip:focus{top:10px}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 20px}
+
+/* ---------- 공통 요소 ---------- */
+.label{display:inline-block;font-family:var(--font-head);font-size:15px;letter-spacing:.02em;background:var(--mustard);color:var(--ink);padding:5px 14px 4px;border-radius:999px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.h2{font-family:var(--font-head);font-size:clamp(28px,6.4vw,46px);margin-top:18px;max-width:20ch}
+.lead{margin-top:18px;font-size:17px;max-width:40em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 26px;border-radius:999px;font-family:var(--font-body);font-weight:800;font-size:18px;line-height:1.2;text-decoration:none;border:2px solid var(--ink);cursor:pointer;transition:transform .15s ease, box-shadow .15s ease}
+.btn-red{background:var(--red);color:var(--cream);box-shadow:4px 4px 0 var(--ink)}
+.btn-red:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn-red:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+/* 인스타그램 계정이 없으므로 '곧 오픈' 상태: 링크 아님, 누를 수 없음 */
+.btn-soon{background:transparent;color:inherit;border-style:dashed;cursor:default}
+.btn-soon svg{width:22px;height:22px;flex:none}
+.gingham-band{height:28px;background:var(--gingham);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+section{position:relative}
+.sec{padding:84px 0 96px}
+.mascot{display:flex;align-items:flex-end;gap:10px}
+.mascot img{width:96px;height:96px}
+.prop{width:56px;height:56px;flex:none;color:var(--ink)}
+.status{display:inline-block;font-family:var(--font-mono);font-size:13px;font-weight:700;letter-spacing:.06em;padding:3px 10px;border:1.5px solid currentColor;border-radius:6px}
+
+/* ---------- 헤더 ---------- */
+.site-header{position:sticky;top:0;z-index:50;background:var(--cream);border-bottom:2px solid var(--ink)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;height:var(--header-h);gap:16px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none}
+.brand img{width:42px;height:42px}
+.nav{display:flex;align-items:center;gap:4px}
+.nav a{text-decoration:none;font-weight:700;font-size:15px;padding:8px 10px;border-radius:999px}
+.nav a:not(.nav-cta):hover{background:rgba(242,183,5,.35)}
+.nav .nav-cta{background:var(--red);color:var(--cream);border:2px solid var(--ink);padding:7px 16px;margin-left:6px;font-size:16px;font-weight:800}
+.nav .nav-cta:hover{background:#c22e25}
+@media (max-width:899px){ .nav a:not(.nav-cta){display:none} }
+
+/* ---------- 1. Today's Special ---------- */
+.hero{text-align:center;padding:28px 0 0;min-height:calc(100svh - var(--header-h));display:flex;flex-direction:column}
+.hero .wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding-bottom:36px}
+.chalk{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--cream);font-family:var(--font-mono);font-weight:700;font-size:13px;letter-spacing:.18em;padding:7px 14px;border-radius:6px;box-shadow:0 0 0 3px var(--cream),0 0 0 5px var(--ink)}
+.chalk .dot{width:8px;height:8px;border-radius:50%;background:var(--mustard);animation:blink 1.4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+.hero-logo{width:min(56vw,230px);height:auto;aspect-ratio:770/642}
+.hero h1{font-family:var(--font-head);font-size:clamp(40px,11vw,84px);line-height:1.05;color:var(--ink)}
+.hero h1 .accent{background:linear-gradient(transparent 62%, var(--mustard) 62%, var(--mustard) 90%, transparent 90%)}
+.hero .sub{font-size:clamp(15px,3.8vw,18px);font-weight:500;color:#5A524A;letter-spacing:.01em;margin-top:-6px}
+.opening{font-family:var(--font-mono);font-size:15px;font-weight:700;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:6px 10px}
+.opening .date{color:var(--red);font-size:22px;letter-spacing:.02em}
+@media (max-height:700px) and (max-width:600px){
+  .hero{padding-top:16px}
+  .hero .wrap{gap:10px;padding-bottom:22px}
+  .hero-logo{width:min(44vw,170px)}
+  .hero h1{font-size:40px}
+}
+
+/* ---------- 2. Our Recipe ---------- */
+.recipe{background:var(--paper);border-top:2px solid var(--ink)}
+.recipe-head{display:grid;gap:28px;align-items:end}
+/* 두 줄 제목: 각 줄을 한 덩어리로 두고, 줄 안에서는 가능한 한 끊기지 않게 */
+.h2-2line{max-width:none}
+.h2-2line span{display:block}
+.recipe .h2-2line{font-size:clamp(24px,6.6vw,46px)}
+.lead-close{margin-top:10px;font-weight:700}
+@media (min-width:900px){ .recipe-head{grid-template-columns:1fr auto} }
+.recipe .mascot{justify-self:start}
+.cards4{display:grid;gap:16px;margin-top:44px;grid-template-columns:1fr}
+@media (min-width:640px){ .cards4{grid-template-columns:repeat(2,1fr)} }
+@media (min-width:1024px){ .cards4{grid-template-columns:repeat(4,1fr)} }
+.ing{background:var(--cream);border:2px solid var(--ink);border-radius:var(--radius);padding:20px 20px 22px;position:relative;box-shadow:5px 5px 0 var(--ink)}
+.ing::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;border-radius:16px 16px 0 0;background:var(--gingham);background-size:auto;border-bottom:2px solid var(--ink)}
+.ing .no{display:block;margin-top:10px;font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:.12em;opacity:.75}
+.ing h3{font-family:var(--font-head);font-size:24px;margin-top:6px}
+.ing p{margin-top:6px;font-weight:500}
+
+/* ---------- 3. Yummy Dictionary ---------- */
+.dict{background:var(--cream)}
+.dict-grid{display:grid;gap:40px;align-items:start}
+@media (min-width:900px){ .dict-grid{grid-template-columns:1fr 1.1fr} }
+.receipt{background:#fff;color:var(--ink);font-family:var(--font-mono);max-width:480px;width:100%;margin:0 auto;padding:28px 22px 30px;position:relative;filter:drop-shadow(4px 6px 0 rgba(31,27,22,.85))}
+.receipt::before,.receipt::after{content:"";position:absolute;left:0;right:0;height:12px;background:radial-gradient(circle at 8px 0, transparent 7px, #fff 7.5px) 0 0/16px 12px repeat-x}
+.receipt::before{top:-11px;transform:scaleY(-1)}
+.receipt::after{bottom:-11px}
+.rc-head{text-align:center;font-size:13px;line-height:1.6}
+.rc-head strong{display:block;font-size:18px;letter-spacing:.14em}
+.rc-rule{border:0;border-top:2px dashed var(--ink);margin:16px 0}
+.rc-cols{display:flex;justify-content:space-between;font-size:11px;font-weight:700;letter-spacing:.12em;opacity:.7;margin-bottom:6px}
+.rc-item{border-bottom:1px dashed var(--line)}
+.rc-item summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:8px;padding:10px 2px;font-size:14px}
+.rc-item summary::-webkit-details-marker{display:none}
+.rc-item .k{white-space:nowrap;font-family:var(--font-body);font-weight:600}
+.rc-item .dots{flex:1;border-bottom:2px dotted var(--ink);opacity:.45;transform:translateY(-4px);min-width:16px}
+.rc-item .v{font-weight:700;white-space:nowrap}
+.rc-item .plus{font-weight:700;width:14px;text-align:center;flex:none;transition:transform .2s}
+.rc-item[open] .plus{transform:rotate(45deg)}
+.rc-item .ex{font-family:var(--font-body);font-size:15px;padding:0 2px 12px 2px;color:var(--ink)}
+.rc-item .ex::before{content:"└ ";font-family:var(--font-mono);opacity:.6}
+.rc-item summary:hover{background:rgba(242,183,5,.25)}
+.rc-total{display:flex;justify-content:space-between;font-weight:700;font-size:14px;margin-top:4px}
+.rc-foot{margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.rc-foot p{font-size:12px;line-height:1.6}
+.stamp{width:104px;height:104px;flex:none;border-radius:50%;border:2.5px dashed var(--ink);display:grid;place-items:center;position:relative}
+.stamp img{width:66px;height:66px}
+.stamp span{position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);background:#fff;font-size:10px;font-weight:700;letter-spacing:.14em;padding:0 6px;white-space:nowrap}
+.dict-hint{margin-top:14px;font-size:14px;opacity:.8}
+
+/* ---------- 4. First Menu ---------- */
+.menu{background:var(--paper);border-top:2px solid var(--ink)}
+.board{margin-top:40px;background:var(--cream);border:3px solid var(--ink);border-radius:24px;padding:28px 20px 24px;box-shadow:8px 8px 0 var(--ink);position:relative}
+.board-top{display:flex;align-items:center;gap:14px;padding-bottom:20px;border-bottom:3px double var(--ink);flex-wrap:wrap}
+.board-top .mascot img{width:84px;height:84px}
+.board-top .prop{width:46px;height:46px}
+.board-title{font-family:var(--font-head);font-size:clamp(22px,4.6vw,32px)}
+.board-title small{display:block;font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;font-weight:700}
+.cats{display:grid;gap:0;grid-template-columns:1fr}
+@media (min-width:760px){ .cats{grid-template-columns:repeat(2,1fr);column-gap:36px} }
+.cat{display:flex;gap:14px;padding:20px 0;border-bottom:1.5px dashed var(--line)}
+.cat .thumb{width:76px;height:76px;flex:none;border:2px solid var(--ink);border-radius:14px;background:#fff;display:grid;place-items:center;position:relative}
+.cat .thumb svg{width:46px;height:46px;color:var(--ink);opacity:.85}
+.cooking{position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);background:var(--mustard);color:var(--ink);font-family:var(--font-mono);font-size:10px;font-weight:700;padding:1px 6px;border:1.5px solid var(--ink);border-radius:4px;white-space:nowrap}
+.cat h3{font-family:var(--font-head);font-size:22px}
+.cat p{font-size:15px;margin-top:2px}
+.cat .desc{font-size:14px;opacity:.78;margin-top:4px}
+/* 쉼표로 나눈 항목: 항목 안에서는 끊지 않고, 좁은 화면에서는 쉼표 뒤에서 줄바꿈 */
+.items span{white-space:nowrap}
+.tiers{display:grid;gap:14px;margin-top:28px;grid-template-columns:1fr}
+@media (min-width:760px){ .tiers{grid-template-columns:repeat(3,1fr)} }
+@media (min-width:1024px){ .tiers{grid-template-columns:1fr 1.5fr 1fr} }
+.tier{border:2px solid var(--ink);border-radius:14px;padding:16px 18px;background:#fff}
+.tier .t{font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:.12em;opacity:.75}
+.tier h3{font-family:var(--font-head);font-size:22px;margin-top:4px}
+.tier p{font-size:15px;margin-top:4px}
+.tier.special{background:var(--mustard)}
+
+/* ---------- 5. Snack Stop ---------- */
+.snack{background:var(--green);color:var(--cream);border-top:2px solid var(--ink)}
+.snack .label{box-shadow:3px 3px 0 var(--ink)}
+.snack .h2{color:var(--cream)}
+/* Pickle Green 위 크림 글자는 4.4:1 → WCAG '큰 글자(18.66px 굵게)' 기준으로만 사용 */
+.snack .lead{font-size:19px;font-weight:700;line-height:1.6}
+.snack-head{display:grid;gap:28px;align-items:end}
+@media (min-width:900px){ .snack-head{grid-template-columns:1fr auto} }
+.table-scene{display:flex;flex-direction:column;align-items:center}
+.table-scene .row{display:flex;align-items:flex-end;gap:6px}
+.table-scene .row img{width:104px;height:104px}
+.table-scene .row .prop{color:var(--cream);width:64px;height:64px}
+.table-scene .top{width:220px;height:14px;background:var(--cream);border:2px solid var(--ink);border-radius:6px}
+.table-scene .legs{width:170px;height:26px;border-left:6px solid var(--cream);border-right:6px solid var(--cream)}
+.snack .cards4 .ing{color:var(--ink)}
+.snack .ing .status{margin-top:14px;color:var(--green);background:#fff}
+.snack .ing::before{display:none}
+.snack .ing{padding-top:22px}
+
+/* ---------- 6. Yummy Club ---------- */
+.club{background:var(--cream);border-top:2px solid var(--ink)}
+.club-grid{display:grid;gap:40px}
+@media (min-width:900px){ .club-grid{grid-template-columns:1fr 1fr;align-items:center} }
+.club .status{color:var(--ink);background:var(--mustard);margin-left:8px;vertical-align:middle}
+.dinner{background:var(--paper);border:2px solid var(--ink);border-radius:24px;padding:26px 18px 22px;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:6px 6px 0 var(--ink)}
+.dinner img{width:120px;height:120px}
+.dinner .plates{display:flex;gap:12px}
+.plate{width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;background:#fff}
+.plate i{width:22px;height:22px;border-radius:50%;display:block;border:2px solid var(--ink)}
+.dinner .cloth{width:100%;max-width:340px;height:22px;border:2px solid var(--ink);border-radius:6px;background:var(--gingham);background-size:auto}
+.dinner p{font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:.1em;text-align:center}
+.programs{display:grid;gap:12px;margin-top:28px}
+.program{display:flex;gap:14px;align-items:flex-start;border:2px solid var(--ink);border-radius:14px;padding:14px 16px;background:#fff}
+.program .n{font-family:var(--font-mono);font-weight:700;font-size:13px;background:var(--ink);color:var(--cream);border-radius:6px;padding:2px 7px;margin-top:3px}
+.program h3{font-family:var(--font-head);font-size:20px}
+.program p{font-size:15px}
+.club .btn{margin-top:28px}
+
+/* ---------- 7. Save Your Seat ---------- */
+.seat{background:var(--red);color:var(--cream);border-top:2px solid var(--ink);text-align:center}
+.seat .wrap{display:flex;flex-direction:column;align-items:center}
+/* Ketchup Red 위 크림 글자는 큰 제목·버튼(18px 이상 굵게)에만 */
+.seat .h2{color:var(--cream);max-width:18ch;margin-left:auto;margin-right:auto}
+.seat .opening{margin-top:22px;font-size:19px}
+.seat .opening .date{color:var(--cream);font-size:26px;background:var(--ink);padding:2px 12px;border-radius:8px}
+.seat .btn{margin-top:30px;font-size:20px;min-height:60px;padding:14px 30px;border-color:var(--cream)}
+.seat .hungry{margin-top:26px;font-family:var(--font-head);font-size:30px}
+.reserved{display:flex;align-items:flex-end;gap:4px;margin-top:40px}
+.reserved img{width:112px;height:112px}
+.reserved{gap:10px}
+.reserved .prop{width:112px;height:112px;color:var(--cream)}
+
+/* ---------- 푸터 ---------- */
+.site-footer{background:var(--ink);color:var(--cream);padding:40px 0 44px}
+.site-footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.f-brand{display:flex;align-items:center;gap:14px}
+.f-brand img{width:56px;height:56px;background:var(--cream);border-radius:50%;padding:4px}
+.f-brand strong{display:block;font-family:var(--font-head);font-size:22px;font-weight:400}
+.f-brand span{font-size:15px;font-weight:600}
+.f-meta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;font-size:15px}
+.f-soon{display:inline-flex;align-items:center;gap:8px;border:1.5px dashed rgba(246,238,220,.7);border-radius:999px;padding:6px 14px;font-weight:600}
+.f-soon svg{width:18px;height:18px}
+
+/* ---------- 등장 애니메이션 (JS가 있을 때만, 움직임 줄이기 설정 시 끔) ---------- */
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<!-- 소품 아이콘 (얼굴 없는 단순 아이콘) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-recipe" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="6" width="30" height="36" rx="3"/><path d="M15 15h18M15 22h18M15 29h11"/><circle cx="33" cy="33" r="3"/></g></symbol>
+    <symbol id="i-forktee" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 6v10M24 6v10M32 6v10M16 16q0 6 8 6t8-6"/><path d="M24 22v18l-3 3M24 40l3 3"/></g></symbol>
+    <symbol id="i-bowl" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 24h36q-2 14-18 14T6 24z"/><path d="M17 41h14"/><path d="M18 18q-2-4 1-7M25 18q-2-4 1-7M32 18q-2-4 1-7"/></g></symbol>
+    <symbol id="i-reserved" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="56" height="30" rx="4"/><path d="M14 40v10M50 40v10M4 52h56"/></g><text x="32" y="28.5" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="700" fill="currentColor" letter-spacing=".4">RESERVED</text></symbol>
+    <symbol id="i-insta" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></g></symbol>
+    <symbol id="i-shirt" viewBox="0 0 48 48"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" d="M17 7l-11 6 4 9 5-2v21h18V20l5 2 4-9-11-6q-2 5-7 5t-7-5z"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M8 30q0-18 16-18t16 18z"/><path d="M8 30q12 6 34 1"/><circle cx="24" cy="11" r="2"/></g></symbol>
+    <symbol id="i-cover" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M14 8h14q10 0 10 12v6q0 10-10 10H22v6h-8z"/><path d="M14 18h24M14 30h20"/></g></symbol>
+    <symbol id="i-marker" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><circle cx="24" cy="24" r="9"/><path d="M15 24l-8-6v12zM33 24l8-6v12z"/><path d="M19 20l10 8M19 28l10-8" stroke-width="1.5"/></g></symbol>
+    <symbol id="i-bag" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><rect x="7" y="16" width="34" height="24" rx="4"/><path d="M17 16v-4q0-4 4-4h6q4 0 4 4v4"/><path d="M7 26h34"/></g></symbol>
+  </defs>
+</svg>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Yummy Golf 맨 위로">
+      <picture><source srcset="symbol.webp" type="image/webp"><img src="symbol.png" width="42" height="42" alt="Yummy Golf"></picture>
+    </a>
+    <nav class="nav" aria-label="섹션 바로가기">
+      <a href="#story">Story</a>
+      <a href="#dictionary">Dictionary</a>
+      <a href="#menu">Menu</a>
+      <a href="#snack-stop">Snack Stop</a>
+      <a href="#club">Club</a>
+      <a class="nav-cta" href="#news">Save Your Seat</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 1. Today's Special -->
+<section id="top" class="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <p class="chalk"><span class="dot" aria-hidden="true"></span>NOW COOKING</p>
+    <picture><source srcset="logo-web-notagline.webp" type="image/webp"><img class="hero-logo" src="logo-web-notagline.png" width="770" height="642" alt="Yummy Golf" fetchpriority="high"></picture>
+    <h1 id="hero-title"><span class="accent">Taste the Shot.</span></h1>
+    <p class="sub">오늘 샷, 맛있었다.</p>
+    <p class="opening"><span>Grand Opening:</span> <span class="date" data-launch>Coming Soon</span></p>
+    <a class="btn btn-red" href="#news">Save Your Seat</a>
+  </div>
+  <div class="gingham-band" aria-hidden="true"></div>
+</section>
+
+<!-- 2. Our Recipe -->
+<section id="story" class="recipe sec" aria-labelledby="story-title">
+  <div class="wrap">
+    <div class="recipe-head">
+      <div class="reveal">
+        <span class="label">Our Recipe</span>
+        <h2 id="story-title" class="h2 h2-2line"><span>골프에서 가장 좋은 순간은</span> <span>늘 “맛있다”는 말로 끝난다.</span></h2>
+        <p class="lead">잘 맞은 샷을 두고 “이번 샷 진짜 맛있었다”고 말하잖아요. Yummy Golf는 그 한마디에서 시작했어요. 스코어보다 라운드 자체를 즐기고, <span style="white-space:nowrap">잘 차려입고,</span> 좋은 사람들과 맛있게 먹고 웃는 골프.</p>
+        <p class="lead lead-close">골프를 엄숙한 시험이 아니라 즐거운 한 끼처럼.</p>
+      </div>
+      <div class="mascot reveal" aria-hidden="true">
+        <picture><source srcset="symbol.webp" type="image/webp"><img src="symbol.png" width="96" height="96" alt="" loading="lazy"></picture>
+        <svg class="prop"><use href="#i-recipe"/></svg>
+      </div>
+    </div>
+    <ul class="cards4" aria-label="Yummy Golf의 재료 4가지">
+      <li class="ing reveal"><span class="no">INGREDIENT 01</span><h3>Fun First</h3><p>스코어보다 즐거움</p></li>
+      <li class="ing reveal"><span class="no">INGREDIENT 02</span><h3>Style Everyday</h3><p>필드에서 다이닝까지, 그대로</p></li>
+      <li class="ing reveal"><span class="no">INGREDIENT 03</span><h3>Good Company</h3><p>골프는 함께 즐기는 요리</p></li>
+      <li class="ing reveal"><span class="no">INGREDIENT 04</span><h3>Real Quality</h3><p>맛집은 재료부터 다르다</p></li>
+    </ul>
+  </div>
+</section>
+
+<div class="gingham-band" aria-hidden="true"></div>
+
+<!-- 3. Yummy Dictionary -->
+<section id="dictionary" class="dict sec" aria-labelledby="dict-title">
+  <div class="wrap dict-grid">
+    <div class="reveal">
+      <span class="label">Yummy Dictionary</span>
+      <h2 id="dict-title" class="h2">우리는 골프를 이렇게 불러요.</h2>
+      <p class="lead">골프 용어를 Yummy만의 언어로 바꿔봤어요. 한 줄씩 눌러보세요!</p>
+      <p class="dict-hint">항목을 누르거나 마우스를 올리면 예문이 열려요. 키보드는 Tab으로 이동해 Enter.</p>
+    </div>
+
+    <div class="receipt reveal" role="group" aria-label="Yummy Dictionary 영수증">
+      <div class="rc-head"><strong>YUMMY GOLF</strong>DICTIONARY · RECEIPT</div>
+      <hr class="rc-rule">
+      <div class="rc-cols" aria-hidden="true"><span>Golf</span><span>Yummy</span></div>
+      <details class="rc-item"><summary><span class="k">굿샷</span><span class="dots" aria-hidden="true"></span><span class="v">Yummy Shot</span><span class="plus" aria-hidden="true">+</span></summary><p class="ex">방금 그 샷, 진짜 맛있었다.</p></details>
+      <details class="rc-item"><summary><span class="k">시즌 컬렉션</span><span class="dots" aria-hidden="true"></span><span class="v">Today's Menu</span><span class="plus" aria-hidden="true">+</span></summary><p class="ex">이번 시즌엔 뭐 입지? 오늘의 메뉴부터.</p></details>
+      <details class="rc-item"><summary><span class="k">한정판</span><span class="dots" aria-hidden="true"></span><span class="v">Chef's Special</span><span class="plus" aria-hidden="true">+</span></summary><p class="ex">늦으면 없어요. 셰프 마음이라.</p></details>
+      <details class="rc-item"><summary><span class="k">버디</span><span class="dots" aria-hidden="true"></span><span class="v">Birdie Bite</span><span class="plus" aria-hidden="true">+</span></summary><p class="ex">한 타 줄였으면, 한 입 더.</p></details>
+      <details class="rc-item"><summary><span class="k">홀인원</span><span class="dots" aria-hidden="true"></span><span class="v">Chef's Kiss</span><span class="plus" aria-hidden="true">+</span></summary><p class="ex">평생 한 번 맛볼까 말까 한 그 맛.</p></details>
+      <details class="rc-item"><summary><span class="k">스코어카드</span><span class="dots" aria-hidden="true"></span><span class="v">Receipt</span><span class="plus" aria-hidden="true">+</span></summary><p class="ex">오늘 라운드, 영수증 끊어드릴게요.</p></details>
+      <details class="rc-item"><summary><span class="k">멤버십·커뮤니티</span><span class="dots" aria-hidden="true"></span><span class="v">Yummy Club</span><span class="plus" aria-hidden="true">+</span></summary><p class="ex">같이 치고, 같이 먹는 사람들.</p></details>
+      <details class="rc-item"><summary><span class="k">그늘집</span><span class="dots" aria-hidden="true"></span><span class="v">Snack Stop</span><span class="plus" aria-hidden="true">+</span></summary><p class="ex">전반 끝, 잠깐 쉬어 가는 한 그릇.</p></details>
+      <details class="rc-item"><summary><span class="k">뒤땅·OB</span><span class="dots" aria-hidden="true"></span><span class="v">Burnt Toast</span><span class="plus" aria-hidden="true">+</span></summary><p class="ex">뒤땅도 맛있게 먹는 법.</p></details>
+      <hr class="rc-rule">
+      <div class="rc-total"><span>ITEMS</span><span>9</span></div>
+      <div class="rc-foot">
+        <p>THANK YOU,<br>PLAY HUNGRY.</p>
+        <div class="stamp" aria-hidden="true"><picture><source srcset="symbol.webp" type="image/webp"><img src="symbol.png" width="66" height="66" alt="" loading="lazy"></picture><span>CHEF OK</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. First Menu -->
+<section id="menu" class="menu sec" aria-labelledby="menu-title">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="label">First Menu</span>
+      <h2 id="menu-title" class="h2">첫 번째 메뉴, 준비 중이에요.</h2>
+    </div>
+
+    <div class="board reveal">
+      <div class="board-top">
+        <div class="mascot" aria-hidden="true">
+          <picture><source srcset="symbol.webp" type="image/webp"><img src="symbol.png" width="84" height="84" alt="" loading="lazy"></picture>
+          <svg class="prop"><use href="#i-forktee"/></svg>
+        </div>
+        <p class="board-title"><small>CHEF'S PICK · 오늘의 메뉴판</small>Yummy Golf 첫 메뉴</p>
+      </div>
+
+      <ul class="cats">
+        <li class="cat">
+          <div class="thumb" aria-hidden="true"><svg><use href="#i-shirt"/></svg><span class="cooking">Cooking…</span></div>
+          <div><h3>어패럴</h3><p class="items"><span>폴로,</span> <span>니트,</span> <span>팬츠,</span> <span>스커트,</span> <span>후디</span></p><p class="desc">라운드 끝나고 식당까지 그대로 <span style="white-space:nowrap">입는 옷.</span></p></div>
+        </li>
+        <li class="cat">
+          <div class="thumb" aria-hidden="true"><svg><use href="#i-cap"/></svg><span class="cooking">Cooking…</span></div>
+          <div><h3>헤드웨어</h3><p>볼캡, 버킷햇, 바이저, 비니</p><p class="desc">오늘의 토핑은 머리 위에.</p></div>
+        </li>
+        <li class="cat">
+          <div class="thumb" aria-hidden="true"><svg><use href="#i-cover"/></svg><span class="cooking">Cooking…</span></div>
+          <div><h3>헤드커버</h3><p>붕어빵·아이스크림콘 모양 커버</p><p class="desc">골프백 속 가장 먹음직스러운 클럽.</p></div>
+        </li>
+        <li class="cat">
+          <div class="thumb" aria-hidden="true"><svg><use href="#i-marker"/></svg><span class="cooking">Cooking…</span></div>
+          <div><h3>소품</h3><p class="items"><span>사탕 모양 볼마커,</span> <span>체크 냅킨 타월,</span> <span>포크 모양 티</span></p><p class="desc">그린 위에 올리는 작은 디저트.</p></div>
+        </li>
+        <li class="cat">
+          <div class="thumb" aria-hidden="true"><svg><use href="#i-bag"/></svg><span class="cooking">Cooking…</span></div>
+          <div><h3>가방</h3><p class="items"><span>도시락통 콘셉트 파우치,</span> <span>런치백 실루엣</span></p><p class="desc">라운드 가는 날의 도시락 가방.</p></div>
+        </li>
+      </ul>
+
+      <ul class="tiers" aria-label="컬렉션 운영 방식">
+        <li class="tier"><span class="t">01 · ALWAYS ON</span><h3>Core Menu</h3><p>늘 있는 대표 메뉴</p></li>
+        <li class="tier"><span class="t">02 · BY SEASON</span><h3>Seasonal Menu</h3><p>계절 메뉴</p><p class="items"><span>봄 딸기,</span> <span>여름 빙수,</span> <span>가을 군밤,</span> <span>겨울 붕어빵</span></p></li>
+        <li class="tier special"><span class="t">03 · LIMITED</span><h3>Chef's Special</h3><p>수량 한정, 공개 일정을 미리 알려드려요</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Snack Stop -->
+<section id="snack-stop" class="snack sec" aria-labelledby="snack-title">
+  <div class="wrap">
+    <div class="snack-head">
+      <div class="reveal">
+        <span class="label">Snack Stop</span>
+        <h2 id="snack-title" class="h2">라운드의 하이라이트는 가끔, 그늘집이에요.</h2>
+        <p class="lead">전반 9홀 끝나고 들르는 그늘집의 한 그릇. 해외 골프장에선 보기 힘든 한국 골프만의 장면이에요. Yummy Golf는 이 순간을 옷과 굿즈로 만들어요.</p>
+      </div>
+      <div class="table-scene reveal" aria-hidden="true">
+        <div class="row">
+          <picture><source srcset="symbol.webp" type="image/webp"><img src="symbol.png" width="104" height="104" alt="" loading="lazy"></picture>
+          <svg class="prop"><use href="#i-bowl"/></svg>
+        </div>
+        <div class="top"></div>
+        <div class="legs"></div>
+      </div>
+    </div>
+    <ul class="cards4" aria-label="Snack Stop 예고">
+      <li class="ing reveal"><h3>Snack Stop 캡슐</h3><p>그늘집 대표 메뉴를 그래픽으로</p><span class="status">준비 중</span></li>
+      <li class="ing reveal"><h3>로컬 맛집 협업</h3><p>지역 맛집과 만드는 한정 아이템</p><span class="status">준비 중</span></li>
+      <li class="ing reveal"><h3>라운드 후 페어링</h3><p>라운드 끝나고 한 잔과 어울리는 콘셉트</p><span class="status">준비 중</span></li>
+      <li class="ing reveal"><h3>그늘집 팝업</h3><p>골프장 그늘집에서 만나는 Yummy</p><span class="status">준비 중</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 6. Yummy Club -->
+<section id="club" class="club sec" aria-labelledby="club-title">
+  <div class="wrap club-grid">
+    <div class="reveal">
+      <span class="label">Yummy Club</span><span class="status">Opening Soon</span>
+      <h2 id="club-title" class="h2">골프는 함께 먹는 밥이니까.</h2>
+      <p class="lead">실력보다 분위기. 같이 치고, 같이 먹고, 같이 웃는 사람들의 클럽이 곧 문을 열어요.</p>
+      <ul class="programs">
+        <li class="program"><span class="n">01</span><div><h3>Dinner Party</h3><p>정기 라운드 끝나고 함께 저녁</p></div></li>
+        <li class="program"><span class="n">02</span><div><h3>Yummy Shot 챌린지</h3><p>매주 맛있는 샷 영상을 골라 소개하고 굿즈 선물</p></div></li>
+        <li class="program"><span class="n">03</span><div><h3>Receipt 리워드</h3><p>스코어카드(영수증)를 모을수록 올라가는 등급</p></div></li>
+      </ul>
+      <p class="btn btn-soon" aria-label="인스타그램 곧 오픈 (아직 링크 없음)"><svg aria-hidden="true"><use href="#i-insta"/></svg>인스타그램 곧 오픈</p>
+    </div>
+    <div class="dinner reveal" aria-hidden="true">
+      <picture><source srcset="symbol.webp" type="image/webp"><img src="symbol.png" width="120" height="120" alt="" loading="lazy"></picture>
+      <div class="plates">
+        <span class="plate"><i style="background:var(--red)"></i></span>
+        <span class="plate"><i style="background:var(--mustard)"></i></span>
+        <span class="plate"><i style="background:var(--green)"></i></span>
+        <span class="plate"><i style="background:var(--ink)"></i></span>
+      </div>
+      <div class="cloth"></div>
+      <p>TABLE FOR FOUR · DINNER PARTY</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Save Your Seat -->
+<section id="news" class="seat sec" aria-labelledby="news-title">
+  <div class="wrap">
+    <span class="label">Save Your Seat</span>
+    <h2 id="news-title" class="h2">자리 맡아둘게요. 첫 메뉴 나오면 제일 먼저 알려드릴게요.</h2>
+    <p class="opening"><span>Grand Opening:</span> <span class="date" data-launch>Coming Soon</span></p>
+    <p class="btn btn-soon" aria-label="인스타그램 곧 오픈 (아직 링크 없음)"><svg aria-hidden="true"><use href="#i-insta"/></svg>인스타그램 곧 오픈</p>
+    <p class="hungry">Play Hungry.</p>
+    <div class="reserved" aria-hidden="true">
+      <picture><source srcset="symbol.webp" type="image/webp"><img src="symbol.png" width="112" height="112" alt="" loading="lazy"></picture>
+      <svg class="prop"><use href="#i-reserved"/></svg>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="f-brand">
+      <picture><source srcset="symbol.webp" type="image/webp"><img src="symbol.png" width="56" height="56" alt="Yummy Golf" loading="lazy"></picture>
+      <div><strong>Yummy Golf</strong><span>Golf, but Yummier.</span></div>
+    </div>
+    <div class="f-meta">
+      <span class="f-soon"><svg aria-hidden="true"><use href="#i-insta"/></svg>인스타그램 곧 오픈</span>
+      <span>© 2026 Yummy Golf</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* 런칭 일자: 확정되면 아래에 적어주세요 (예: "2027.03.14"). 비어 있으면 "Coming Soon"이 표시됩니다.
+   첫 화면과 Save Your Seat 두 곳에 같은 값이 들어갑니다. */
+var LAUNCH_DATE = "";
+
+(function(){
+  document.documentElement.classList.add('js');
+
+  var label = LAUNCH_DATE.trim() || 'Coming Soon';
+  document.querySelectorAll('[data-launch]').forEach(function(el){ el.textContent = label; });
+
+  // Yummy Dictionary: 마우스를 올리면 예문 열기 (누르기/키보드/터치는 <details> 기본 동작)
+  var canHover = window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  if (canHover){
+    document.querySelectorAll('.rc-item').forEach(function(d){
+      var pinned = false;
+      d.querySelector('summary').addEventListener('click', function(){ pinned = !d.open; });
+      d.addEventListener('mouseenter', function(){ if(!d.open){ d.open = true; pinned = false; d._hover = true; } });
+      d.addEventListener('mouseleave', function(){ if(d._hover && !pinned){ d.open = false; } d._hover = false; });
+    });
+  }
+
+  // 스크롤 등장 효과
+  var items = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) { items.forEach(function(el){ el.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {rootMargin:'0px 0px -8% 0px', threshold:.08});
+  items.forEach(function(el){ io.observe(el); });
+})();
+</script>
+</body>
+</html>
